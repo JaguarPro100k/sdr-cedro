@@ -1,0 +1,745 @@
+{
+  "conversation_examples": {
+    "description": "Exemplos de conversações completas do sistema Cedro Seguros AI",
+    "version": "1.0",
+    "last_updated": "2024-09-15",
+    
+    "seguro_auto_novo": {
+      "title": "Seguro Auto Novo - Fluxo Completo",
+      "description": "Cliente interessado em seguro auto novo, qualificação completa até escalação",
+      "duration": "5 minutos",
+      "outcome": "escalation_success",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T10:00:00Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "name": "João Silva",
+          "message": "Olá, quero um seguro para meu carro"
+        },
+        {
+          "timestamp": "2024-09-15T10:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.\nMe conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?"
+        },
+        {
+          "timestamp": "2024-09-15T10:00:45Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "Seguro automotivo"
+        },
+        {
+          "timestamp": "2024-09-15T10:01:00Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Blz! Me conta, você quer renovar ou é um novo seguro?"
+        },
+        {
+          "timestamp": "2024-09-15T10:01:20Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "Novo seguro"
+        },
+        {
+          "timestamp": "2024-09-15T10:01:35Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Ótimo! Para fazer uma cotação adequada, preciso de algumas informações básicas.\nQual seu CPF?"
+        },
+        {
+          "timestamp": "2024-09-15T10:02:00Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "123.456.789-00"
+        },
+        {
+          "timestamp": "2024-09-15T10:02:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "E qual o modelo completo do seu veículo? Ano e versão também, por favor."
+        },
+        {
+          "timestamp": "2024-09-15T10:02:45Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "Honda Civic 2022 LX"
+        },
+        {
+          "timestamp": "2024-09-15T10:03:00Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Perfeito! Onde o carro fica estacionado à noite? Você tem garagem fechada?"
+        },
+        {
+          "timestamp": "2024-09-15T10:03:25Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "Garagem fechada em casa"
+        },
+        {
+          "timestamp": "2024-09-15T10:03:40Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Ótimo! E o uso é mais para trabalho ou passeio?"
+        },
+        {
+          "timestamp": "2024-09-15T10:04:00Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "Trabalho e passeio"
+        },
+        {
+          "timestamp": "2024-09-15T10:04:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Show! Qual seu nome completo?"
+        },
+        {
+          "timestamp": "2024-09-15T10:04:35Z",
+          "sender": "user",
+          "phone": "5511999999999",
+          "message": "João Silva Santos"
+        },
+        {
+          "timestamp": "2024-09-15T10:04:50Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Obrigado! Vou passar você para um dos nossos consultores especialistas que vai fazer sua cotação personalizada. Aguarde só um instante!"
+        },
+        {
+          "timestamp": "2024-09-15T10:05:00Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escala_auto_novo",
+          "data": {
+            "nome_lead": "João Silva Santos",
+            "cpf": "123.456.789-00",
+            "modelo_veiculo": "Honda Civic 2022 LX",
+            "ano_veiculo": "2022",
+            "tipo_garagem": "Garagem fechada em casa",
+            "tipo_uso": "Trabalho e passeio",
+            "telefone_lead": "5511999999999"
+          }
+        }
+      ]
+    },
+    
+    "renovacao_seguro": {
+      "title": "Renovação de Seguro - Cliente Existente",
+      "description": "Cliente da Cedro quer renovar seguro, escalação rápida",
+      "duration": "3 minutos",
+      "outcome": "escalation_success",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T14:00:00Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "name": "Maria Santos",
+          "message": "Oi, quero renovar meu seguro do carro"
+        },
+        {
+          "timestamp": "2024-09-15T14:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.\nMe conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?"
+        },
+        {
+          "timestamp": "2024-09-15T14:00:30Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "message": "Seguro automotivo"
+        },
+        {
+          "timestamp": "2024-09-15T14:00:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Blz! Me conta, você quer renovar ou é um novo seguro?"
+        },
+        {
+          "timestamp": "2024-09-15T14:01:00Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "message": "Renovar"
+        },
+        {
+          "timestamp": "2024-09-15T14:01:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Perfeito! Você já é nosso cliente ou têm seguro com outra corretora?"
+        },
+        {
+          "timestamp": "2024-09-15T14:01:30Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "message": "Já somos clientes"
+        },
+        {
+          "timestamp": "2024-09-15T14:01:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Ótimo! Qual o número da apólice atual ou nome do segurado?"
+        },
+        {
+          "timestamp": "2024-09-15T14:02:10Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "message": "Apólice 123456789, Maria Santos"
+        },
+        {
+          "timestamp": "2024-09-15T14:02:25Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Perfeito! Houve alguma alteração que preciso saber? Mudança de endereço, sinistros?"
+        },
+        {
+          "timestamp": "2024-09-15T14:02:45Z",
+          "sender": "user",
+          "phone": "5511888888888",
+          "message": "Não, tudo igual"
+        },
+        {
+          "timestamp": "2024-09-15T14:03:00Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Obrigado! Vou analisar e passar para nosso especialista em renovações. Ele vai entrar em contato hoje mesmo!"
+        },
+        {
+          "timestamp": "2024-09-15T14:03:15Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escala_renovacao",
+          "data": {
+            "ja_e_cliente": "Sim",
+            "apolice_seguro": "123456789",
+            "resumo": "Cliente Maria Santos quer renovar apólice 123456789, sem alterações",
+            "telefone_lead": "5511888888888"
+          }
+        }
+      ]
+    },
+    
+    "seguro_residencial": {
+      "title": "Seguro Residencial - Qualificação Completa",
+      "description": "Cliente interessado em proteger sua casa",
+      "duration": "4 minutos",
+      "outcome": "escalation_success",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T16:00:00Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "name": "Carlos Oliveira",
+          "message": "Preciso de um seguro para minha casa"
+        },
+        {
+          "timestamp": "2024-09-15T16:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.\nMe conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?"
+        },
+        {
+          "timestamp": "2024-09-15T16:00:30Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Residencial"
+        },
+        {
+          "timestamp": "2024-09-15T16:00:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Vamos te ajudar a proteger seu imóvel! É casa própria ou alugada?"
+        },
+        {
+          "timestamp": "2024-09-15T16:01:00Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Casa própria"
+        },
+        {
+          "timestamp": "2024-09-15T16:01:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "É térrea ou sobrado?"
+        },
+        {
+          "timestamp": "2024-09-15T16:01:30Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Sobrado"
+        },
+        {
+          "timestamp": "2024-09-15T16:01:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Fica em condomínio fechado ou na rua?"
+        },
+        {
+          "timestamp": "2024-09-15T16:02:00Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Na rua mesmo"
+        },
+        {
+          "timestamp": "2024-09-15T16:02:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Qual seu nome completo e CPF?"
+        },
+        {
+          "timestamp": "2024-09-15T16:02:45Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Carlos Oliveira Silva, CPF 987.654.321-00"
+        },
+        {
+          "timestamp": "2024-09-15T16:03:00Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "E o endereço completo do imóvel?"
+        },
+        {
+          "timestamp": "2024-09-15T16:03:30Z",
+          "sender": "user",
+          "phone": "5511777777777",
+          "message": "Rua das Flores, 123, Vila Madalena, São Paulo - SP"
+        },
+        {
+          "timestamp": "2024-09-15T16:03:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Perfeito! Tenho todas as informações. Vou passar você para nosso consultor especialista em residencial!"
+        },
+        {
+          "timestamp": "2024-09-15T16:04:00Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escala_residencial",
+          "data": {
+            "nome_lead": "Carlos Oliveira Silva",
+            "cpf": "987.654.321-00",
+            "tipo_casa": "Casa própria",
+            "casa_terrea_ou_sobrada": "Sobrado",
+            "local": "Rua das Flores, 123, Vila Madalena, São Paulo - SP",
+            "telefone_lead": "5511777777777"
+          }
+        }
+      ]
+    },
+    
+    "urgencia_renovacao": {
+      "title": "Renovação Urgente - Vencimento Próximo",
+      "description": "Cliente com seguro vencendo em breve, escalação imediata",
+      "duration": "1 minuto",
+      "outcome": "immediate_escalation",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T17:00:00Z",
+          "sender": "user",
+          "phone": "5511666666666",
+          "name": "Ana Costa",
+          "message": "Meu seguro vence amanhã, preciso renovar urgente!"
+        },
+        {
+          "timestamp": "2024-09-15T17:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Entendi a urgência! Vou passar você AGORA para nosso especialista que vai resolver isso hoje mesmo. Aguarde só um instante!"
+        },
+        {
+          "timestamp": "2024-09-15T17:00:30Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escalar_imediato",
+          "data": {
+            "resumo_chat": "Cliente com seguro vencendo amanhã, precisa renovar urgente",
+            "telefone_lead": "5511666666666"
+          }
+        }
+      ]
+    },
+    
+    "processamento_documento": {
+      "title": "Renovação com Envio de Documento",
+      "description": "Cliente envia apólice atual via PDF para renovação",
+      "duration": "3 minutos",
+      "outcome": "escalation_with_document",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T11:00:00Z",
+          "sender": "user",
+          "phone": "5511555555555",
+          "name": "Pedro Lima",
+          "message": "Quero renovar meu seguro"
+        },
+        {
+          "timestamp": "2024-09-15T11:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.\nMe conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?"
+        },
+        {
+          "timestamp": "2024-09-15T11:00:30Z",
+          "sender": "user",
+          "phone": "5511555555555",
+          "message": "Seguro automotivo"
+        },
+        {
+          "timestamp": "2024-09-15T11:00:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Blz! Me conta, você quer renovar ou é um novo seguro?"
+        },
+        {
+          "timestamp": "2024-09-15T11:01:00Z",
+          "sender": "user",
+          "phone": "5511555555555",
+          "message": "Renovar"
+        },
+        {
+          "timestamp": "2024-09-15T11:01:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Perfeito! Você já é nosso cliente ou têm seguro com outra corretora?"
+        },
+        {
+          "timestamp": "2024-09-15T11:01:30Z",
+          "sender": "user",
+          "phone": "5511555555555",
+          "message": "Tenho com outra corretora"
+        },
+        {
+          "timestamp": "2024-09-15T11:01:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Sem problema! Pode me enviar uma foto da sua apólice atual? Assim consigo fazer uma proposta competitiva."
+        },
+        {
+          "timestamp": "2024-09-15T11:02:15Z",
+          "sender": "user",
+          "phone": "5511555555555",
+          "message_type": "document",
+          "document": {
+            "fileName": "apolice_atual.pdf",
+            "mimeType": "application/pdf",
+            "caption": "Aqui está minha apólice atual"
+          }
+        },
+        {
+          "timestamp": "2024-09-15T11:02:30Z",
+          "sender": "system",
+          "action": "document_processing",
+          "result": "PDF processado com sucesso, dados extraídos"
+        },
+        {
+          "timestamp": "2024-09-15T11:02:45Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Obrigado! Vou analisar e passar para nosso especialista em renovações. Ele vai entrar em contato hoje mesmo!"
+        },
+        {
+          "timestamp": "2024-09-15T11:03:00Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escala_renovacao",
+          "data": {
+            "ja_e_cliente": "Não",
+            "apolice_seguro": "Dados extraídos do PDF",
+            "resumo": "Cliente com outra corretora enviou apólice atual em PDF para renovação",
+            "telefone_lead": "5511555555555"
+          }
+        }
+      ]
+    },
+    
+    "audio_transcription": {
+      "title": "Mensagem de Áudio - Transcrição Automática",
+      "description": "Cliente envia áudio que é transcrito e processado",
+      "duration": "2 minutos",
+      "outcome": "audio_processed",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T13:00:00Z",
+          "sender": "user",
+          "phone": "5511444444444",
+          "name": "Luiza Santos",
+          "message_type": "audio",
+          "audio": {
+            "duration": 12,
+            "transcription": "Oi, quero um seguro de vida para mim e minha família"
+          }
+        },
+        {
+          "timestamp": "2024-09-15T13:00:15Z",
+          "sender": "system",
+          "action": "audio_transcription",
+          "result": "Áudio transcrito com sucesso"
+        },
+        {
+          "timestamp": "2024-09-15T13:00:30Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.\nMe conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?"
+        },
+        {
+          "timestamp": "2024-09-15T13:00:45Z",
+          "sender": "user",
+          "phone": "5511444444444",
+          "message": "Seguro de vida"
+        },
+        {
+          "timestamp": "2024-09-15T13:01:00Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Que bom que está pensando em se proteger! É para você individual ou quer incluir a família?"
+        },
+        {
+          "timestamp": "2024-09-15T13:01:15Z",
+          "sender": "user",
+          "phone": "5511444444444",
+          "message": "Para a família toda"
+        }
+      ]
+    },
+    
+    "multiplos_produtos": {
+      "title": "Cliente com Múltiplas Demandas",
+      "description": "Cliente quer vários tipos de seguro, escalação imediata",
+      "duration": "2 minutos",
+      "outcome": "immediate_escalation",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T15:00:00Z",
+          "sender": "user",
+          "phone": "5511333333333",
+          "name": "Roberto Silva",
+          "message": "Preciso de seguro auto, residencial e de vida"
+        },
+        {
+          "timestamp": "2024-09-15T15:00:15Z",
+          "sender": "assistant",
+          "name": "Ana",
+          "message": "Que ótimo! Para atender todas suas necessidades da melhor forma, vou passar você para um consultor que consegue cuidar de todos os seus seguros juntos!"
+        },
+        {
+          "timestamp": "2024-09-15T15:00:30Z",
+          "sender": "system",
+          "action": "escalation",
+          "tool": "escalar_imediato",
+          "data": {
+            "resumo_chat": "Cliente quer múltiplos produtos: seguro auto, residencial e de vida",
+            "telefone_lead": "5511333333333"
+          }
+        }
+      ]
+    },
+    
+    "blocked_user": {
+      "title": "Usuário Bloqueado para IA",
+      "description": "Usuário está marcado para não receber respostas automáticas",
+      "duration": "0 minutos",
+      "outcome": "blocked",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T12:00:00Z",
+          "sender": "user",
+          "phone": "5511222222222",
+          "name": "Cliente Bloqueado",
+          "message": "Quero um seguro"
+        },
+        {
+          "timestamp": "2024-09-15T12:00:01Z",
+          "sender": "system",
+          "action": "user_check",
+          "result": "Usuário bloqueado no Google Sheets, não processar"
+        }
+      ]
+    },
+    
+    "group_message": {
+      "title": "Mensagem de Grupo - Rejeitada",
+      "description": "Sistema rejeita mensagens de grupos do WhatsApp",
+      "duration": "0 minutos",
+      "outcome": "rejected",
+      "conversation": [
+        {
+          "timestamp": "2024-09-15T12:30:00Z",
+          "sender": "user",
+          "phone": "5511111111111-1234567890@g.us",
+          "name": "Usuário do Grupo",
+          "message": "Alguém conhece uma boa seguradora?",
+          "isGroup": true
+        },
+        {
+          "timestamp": "2024-09-15T12:30:01Z",
+          "sender": "system",
+          "action": "group_filter",
+          "result": "Mensagem de grupo rejeitada automaticamente"
+        }
+      ]
+    }
+  },
+  
+  "conversation_patterns": {
+    "description": "Padrões comuns identificados nas conversações",
+    
+    "opening_patterns": [
+      "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros.",
+      "Boa tarde! Como vai? Sou a Ana da Cedro Seguros.",
+      "Boa noite! Tudo certo? Ana da Cedro Seguros aqui."
+    ],
+    
+    "product_identification": [
+      "Me conta, como posso te ajudar hoje? Esta procurando: seguro automotivo, residencial, empresarial, de vida ou consorcio?",
+      "Que tipo de seguro você precisa? Temos auto, residencial, vida, empresarial ou consórcio."
+    ],
+    
+    "confirmation_phrases": [
+      "Perfeito!",
+      "Ótimo!",
+      "Show!",
+      "Entendi!",
+      "Blz!"
+    ],
+    
+    "escalation_phrases": [
+      "Vou passar você para um dos nossos consultores especialistas",
+      "Nosso especialista vai te chamar",
+      "Aguarde só um instante",
+      "Vou analisar e passar para"
+    ],
+    
+    "urgent_keywords": [
+      "urgente",
+      "vence amanhã",
+      "vence hoje",
+      "supervisor",
+      "reclamação",
+      "problema"
+    ]
+  },
+  
+  "escalation_criteria": {
+    "description": "Critérios para cada tipo de escalação",
+    
+    "escala_auto_novo": {
+      "required_fields": [
+        "nome_lead",
+        "cpf",
+        "modelo_veiculo",
+        "tipo_garagem",
+        "tipo_uso"
+      ],
+      "trigger_phrases": [
+        "novo seguro",
+        "primeiro seguro",
+        "nunca tive seguro"
+      ]
+    },
+    
+    "escala_renovacao": {
+      "required_fields": [
+        "ja_e_cliente",
+        "apolice_seguro ou documento",
+        "resumo"
+      ],
+      "trigger_phrases": [
+        "renovar",
+        "renovação",
+        "vence em",
+        "já tenho seguro"
+      ]
+    },
+    
+    "escala_residencial": {
+      "required_fields": [
+        "nome_lead",
+        "cpf",
+        "tipo_casa",
+        "casa_terrea_ou_sobrada",
+        "local"
+      ],
+      "trigger_phrases": [
+        "casa",
+        "residencial",
+        "imóvel",
+        "apartamento"
+      ]
+    },
+    
+    "escala_vida": {
+      "required_fields": [
+        "tipo_seguro",
+        "resumo"
+      ],
+      "trigger_phrases": [
+        "vida",
+        "família",
+        "proteção pessoal"
+      ]
+    },
+    
+    "escala_empresarial": {
+      "required_fields": [
+        "cnpj",
+        "tipo_imovel",
+        "endereco",
+        "atividade"
+      ],
+      "trigger_phrases": [
+        "empresa",
+        "empresarial",
+        "cnpj",
+        "negócio"
+      ]
+    },
+    
+    "escala_consorcio": {
+      "required_fields": [
+        "tipo_consorcio",
+        "nome",
+        "cpf"
+      ],
+      "trigger_phrases": [
+        "consórcio",
+        "consorcio",
+        "financiamento",
+        "parcelado"
+      ]
+    },
+    
+    "escalar_imediato": {
+      "triggers": [
+        "urgente",
+        "supervisor",
+        "reclamação",
+        "múltiplos produtos",
+        "cancelar",
+        "problema"
+      ]
+    }
+  },
+  
+  "metrics_examples": {
+    "description": "Métricas extraídas dos exemplos de conversação",
+    
+    "average_conversation_time": "3.2 minutos",
+    "average_messages_to_escalation": 7.5,
+    "escalation_success_rate": "95%",
+    "most_common_product": "seguro_auto",
+    "immediate_escalation_rate": "15%",
+    
+    "response_times": {
+      "average": "15 segundos",
+      "p95": "30 segundos",
+      "p99": "45 segundos"
+    },
+    
+    "conversation_outcomes": {
+      "escalation_success": "80%",
+      "immediate_escalation": "15%",
+      "blocked_user": "3%",
+      "rejected_group": "2%"
+    }
+  }
+}

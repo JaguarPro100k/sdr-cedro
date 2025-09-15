@@ -1,0 +1,395 @@
+{
+  "webhook_payload_examples": {
+    "description": "Exemplos de payloads recebidos pelo webhook /cedro do sistema Cedro Seguros AI",
+    "base_url": "https://seu-n8n-host.com/webhook/cedro",
+    "method": "POST",
+    "content_type": "application/json",
+    
+    "text_message": {
+      "description": "Mensagem de texto simples",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": false,
+          "fromApi": false,
+          "senderName": "João Silva",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:30:00.000Z",
+          "text": {
+            "message": "Olá, quero um seguro para meu carro"
+          }
+        }
+      }
+    },
+    
+    "image_message": {
+      "description": "Mensagem com imagem (documento ou foto)",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": false,
+          "fromApi": false,
+          "senderName": "Maria Santos",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:35:00.000Z",
+          "image": {
+            "imageUrl": "https://api.z-api.io/instances/3DF4AD726A03E0DF82304AF752FBD4C9/token/BC5D907513B81DF1DC0CC009/download-media/3A1234567890ABCDEF1234567890ABCDEF",
+            "mimeType": "image/jpeg",
+            "caption": "Aqui está minha CNH"
+          }
+        }
+      }
+    },
+    
+    "audio_message": {
+      "description": "Mensagem de áudio para transcrição",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": false,
+          "fromApi": false,
+          "senderName": "Carlos Oliveira",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:40:00.000Z",
+          "audio": {
+            "audioUrl": "https://api.z-api.io/instances/3DF4AD726A03E0DF82304AF752FBD4C9/token/BC5D907513B81DF1DC0CC009/download-media/3A1234567890ABCDEF1234567890ABCDEF",
+            "mimeType": "audio/ogg",
+            "duration": 15
+          }
+        }
+      }
+    },
+    
+    "document_message": {
+      "description": "Documento PDF para processamento",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": false,
+          "fromApi": false,
+          "senderName": "Ana Costa",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:45:00.000Z",
+          "document": {
+            "documentUrl": "https://api.z-api.io/instances/3DF4AD726A03E0DF82304AF752FBD4C9/token/BC5D907513B81DF1DC0CC009/download-media/3A1234567890ABCDEF1234567890ABCDEF",
+            "mimeType": "application/pdf",
+            "fileName": "apolice_atual.pdf",
+            "caption": "Minha apólice atual para renovação"
+          }
+        }
+      }
+    },
+    
+    "group_message": {
+      "description": "Mensagem de grupo (será rejeitada pelo sistema)",
+      "payload": {
+        "body": {
+          "phone": "5511999999999-1234567890@g.us",
+          "isGroup": true,
+          "fromMe": false,
+          "fromApi": false,
+          "senderName": "Pedro Lima",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:50:00.000Z",
+          "text": {
+            "message": "Alguém conhece uma boa seguradora?"
+          }
+        }
+      }
+    },
+    
+    "api_message": {
+      "description": "Mensagem da própria API (será filtrada)",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": false,
+          "fromApi": true,
+          "senderName": "Sistema",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T14:55:00.000Z",
+          "text": {
+            "message": "Mensagem automática do sistema"
+          }
+        }
+      }
+    },
+    
+    "my_message": {
+      "description": "Mensagem enviada pela própria conta (atualiza histórico)",
+      "payload": {
+        "body": {
+          "phone": "5511999999999",
+          "isGroup": false,
+          "fromMe": true,
+          "fromApi": false,
+          "senderName": "Cedro Seguros",
+          "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+          "momment": "2024-09-15T15:00:00.000Z",
+          "text": {
+            "message": "Obrigado! Vou passar você para um dos nossos consultores especialistas."
+          }
+        }
+      }
+    }
+  },
+  
+  "webhook_responses": {
+    "description": "Exemplos de respostas enviadas pelo webhook",
+    
+    "successful_processing": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "message": "Mensagem processada com sucesso",
+        "messageId": "3A1234567890ABCDEF1234567890ABCDEF",
+        "timestamp": "2024-09-15T15:05:00.000Z"
+      }
+    },
+    
+    "group_message_rejected": {
+      "status": 200,
+      "body": {
+        "success": false,
+        "message": "Mensagens de grupo não são processadas",
+        "reason": "group_message",
+        "timestamp": "2024-09-15T15:05:00.000Z"
+      }
+    },
+    
+    "api_message_filtered": {
+      "status": 200,
+      "body": {
+        "success": false,
+        "message": "Mensagem da API filtrada",
+        "reason": "api_message",
+        "timestamp": "2024-09-15T15:05:00.000Z"
+      }
+    },
+    
+    "user_blocked": {
+      "status": 200,
+      "body": {
+        "success": false,
+        "message": "Usuário está bloqueado para IA",
+        "reason": "user_blocked",
+        "timestamp": "2024-09-15T15:05:00.000Z"
+      }
+    },
+    
+    "processing_error": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "message": "Erro interno no processamento",
+        "error": "OpenAI API timeout",
+        "timestamp": "2024-09-15T15:05:00.000Z"
+      }
+    }
+  },
+  
+  "test_scenarios": {
+    "description": "Cenários de teste para validar o sistema",
+    
+    "scenario_1_new_auto_insurance": {
+      "description": "Cliente interessado em seguro auto novo",
+      "steps": [
+        {
+          "step": 1,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST001",
+              "momment": "2024-09-15T15:00:00.000Z",
+              "text": {
+                "message": "Olá, quero um seguro auto"
+              }
+            }
+          },
+          "expected_response": "Bom dia! Tudo bem? Aqui é a Ana da Cedro Seguros..."
+        },
+        {
+          "step": 2,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST002",
+              "momment": "2024-09-15T15:01:00.000Z",
+              "text": {
+                "message": "Seguro automotivo"
+              }
+            }
+          },
+          "expected_response": "Blz! Me conta, você quer renovar ou é um novo seguro?"
+        },
+        {
+          "step": 3,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST003",
+              "momment": "2024-09-15T15:02:00.000Z",
+              "text": {
+                "message": "Novo seguro"
+              }
+            }
+          },
+          "expected_response": "Ótimo! Para fazer uma cotação adequada, preciso de algumas informações básicas. Qual seu CPF?"
+        }
+      ]
+    },
+    
+    "scenario_2_document_processing": {
+      "description": "Cliente envia documento para análise",
+      "steps": [
+        {
+          "step": 1,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST004",
+              "momment": "2024-09-15T15:03:00.000Z",
+              "text": {
+                "message": "Quero renovar meu seguro"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST005",
+              "momment": "2024-09-15T15:04:00.000Z",
+              "document": {
+                "documentUrl": "https://example.com/test-document.pdf",
+                "mimeType": "application/pdf",
+                "fileName": "apolice_atual.pdf",
+                "caption": "Aqui está minha apólice atual"
+              }
+            }
+          },
+          "expected_behavior": "Sistema deve processar PDF, extrair texto e continuar qualificação"
+        }
+      ]
+    },
+    
+    "scenario_3_audio_message": {
+      "description": "Cliente envia mensagem de áudio",
+      "steps": [
+        {
+          "step": 1,
+          "action": "send_webhook",
+          "payload": {
+            "body": {
+              "phone": "5511999999999",
+              "isGroup": false,
+              "fromMe": false,
+              "fromApi": false,
+              "senderName": "Cliente Teste",
+              "messageId": "TEST006",
+              "momment": "2024-09-15T15:05:00.000Z",
+              "audio": {
+                "audioUrl": "https://example.com/test-audio.mp3",
+                "mimeType": "audio/mpeg",
+                "duration": 10
+              }
+            }
+          },
+          "expected_behavior": "Sistema deve transcrever áudio e processar como texto"
+        }
+      ]
+    }
+  },
+  
+  "curl_examples": {
+    "description": "Exemplos de comandos curl para testar o webhook",
+    
+    "basic_text_message": {
+      "command": "curl -X POST https://seu-n8n-host.com/webhook/cedro \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"body\": {\n      \"phone\": \"5511999999999\",\n      \"isGroup\": false,\n      \"fromMe\": false,\n      \"fromApi\": false,\n      \"senderName\": \"Teste\",\n      \"messageId\": \"test123\",\n      \"momment\": \"2024-09-15T15:00:00.000Z\",\n      \"text\": {\n        \"message\": \"Olá, quero um seguro auto\"\n      }\n    }\n  }'"
+    },
+    
+    "image_message_test": {
+      "command": "curl -X POST https://seu-n8n-host.com/webhook/cedro \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"body\": {\n      \"phone\": \"5511999999999\",\n      \"isGroup\": false,\n      \"fromMe\": false,\n      \"fromApi\": false,\n      \"senderName\": \"Teste\",\n      \"messageId\": \"test124\",\n      \"momment\": \"2024-09-15T15:01:00.000Z\",\n      \"image\": {\n        \"imageUrl\": \"https://example.com/test-image.jpg\",\n        \"mimeType\": \"image/jpeg\",\n        \"caption\": \"Documento de teste\"\n      }\n    }\n  }'"
+    },
+    
+    "group_message_test": {
+      "command": "curl -X POST https://seu-n8n-host.com/webhook/cedro \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"body\": {\n      \"phone\": \"5511999999999-1234567890@g.us\",\n      \"isGroup\": true,\n      \"fromMe\": false,\n      \"fromApi\": false,\n      \"senderName\": \"Teste\",\n      \"messageId\": \"test125\",\n      \"momment\": \"2024-09-15T15:02:00.000Z\",\n      \"text\": {\n        \"message\": \"Mensagem de grupo (deve ser rejeitada)\"\n      }\n    }\n  }'"
+    }
+  },
+  
+  "validation_rules": {
+    "description": "Regras de validação para payloads do webhook",
+    
+    "required_fields": [
+      "body.phone",
+      "body.isGroup",
+      "body.fromMe",
+      "body.fromApi",
+      "body.messageId",
+      "body.momment"
+    ],
+    
+    "optional_fields": [
+      "body.senderName",
+      "body.text.message",
+      "body.image.imageUrl",
+      "body.image.mimeType",
+      "body.audio.audioUrl",
+      "body.audio.mimeType",
+      "body.document.documentUrl",
+      "body.document.mimeType"
+    ],
+    
+    "field_formats": {
+      "phone": "String no formato 5511999999999",
+      "isGroup": "Boolean",
+      "fromMe": "Boolean", 
+      "fromApi": "Boolean",
+      "messageId": "String única",
+      "momment": "ISO 8601 datetime string",
+      "imageUrl": "URL válida",
+      "audioUrl": "URL válida",
+      "documentUrl": "URL válida",
+      "mimeType": "MIME type válido (image/*, audio/*, application/pdf)"
+    },
+    
+    "business_rules": {
+      "group_messages": "isGroup = true → Mensagem rejeitada",
+      "api_messages": "fromApi = true → Mensagem filtrada",
+      "own_messages": "fromMe = true → Apenas atualiza histórico",
+      "content_required": "Pelo menos um de: text, image, audio ou document deve estar presente"
+    }
+  }
+}
